@@ -63,6 +63,10 @@ typedef struct
     int bootTimeRetryWait;
 } ParodusCommandConfig;
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 FILE *log_init(void);
 void log_close(void);
 #ifdef DEVICE_GATEWAY
@@ -94,5 +98,9 @@ void getSerialNumber(char *serialNumber, size_t len);
 void getFirmwareName(char *fwName, size_t fwNameLen);
 void getManufacturer(char *manufacturer, size_t len);
 void getRebootReason(char *reason, size_t reasonLen);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* START_PARODUS_H */

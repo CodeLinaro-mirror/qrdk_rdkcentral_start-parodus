@@ -46,6 +46,21 @@ AC_ARG_WITH([platform],
 AM_CONDITIONAL([DEVICE_GATEWAY], [test x$PLATFORM = xDEVICE_GATEWAY])
 AM_CONDITIONAL([DEVICE_VIDEO], [test x$PLATFORM = xDEVICE_VIDEO])
 
+AC_ARG_ENABLE([support-parodus],
+    [AS_HELP_STRING([--enable-support-parodus], [Enable support parodus (DEVICE_VIDEO only)])],
+    [RDK_SUPPORT_PARODUS="$enableval"],
+    [RDK_SUPPORT_PARODUS=no])
+
+if test "x$PLATFORM" != "xDEVICE_VIDEO"; then
+    RDK_SUPPORT_PARODUS=no
+fi
+
+AM_CONDITIONAL([RDK_SUPPORT_PARODUS], [test "$RDK_SUPPORT_PARODUS" = "yes"])
+
+if test "$RDK_SUPPORT_PARODUS" = "yes"; then
+    AC_DEFINE([RDK_SUPPORT_PARODUS], [1], [Define to enable support parodus])
+fi
+
 AC_PREFIX_DEFAULT(`pwd`)
 AC_ENABLE_SHARED
 AC_DISABLE_STATIC
